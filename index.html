@@ -596,8 +596,7 @@ main section.active{display:block;animation:fadeIn .35s ease}
         <button class="btn mint" type="submit">✓ 立下目标</button>
       </form>
     </div>
-    <div>
-      <div class="card glass">
+    <div class="card glass">
         <h3>目前进度 <button class="tb" id="progToggle" type="button">＋ 记一笔</button></h3>
         <div class="num-lg prog-num" id="progTotal">¥0</div>
         <div id="progList" class="list"></div>
@@ -607,26 +606,25 @@ main section.active{display:block;animation:fadeIn .35s ease}
           <button class="btn mint" type="submit">✓ 记下这笔</button>
         </form>
       </div>
-      <div class="card glass">
-        <h3>备用资金 <span class="tag" id="resvTotal"></span><button class="tb" id="resvToggle" type="button">＋</button></h3>
-        <div id="resvList" class="list"></div>
-        <form id="resvForm" class="frm" autocomplete="off" style="display:none">
-          <input id="resvAmt" type="number" required style="flex:0 0 120px;min-width:100px" placeholder="金额">
-          <input id="resvNote" type="text" maxlength="60" placeholder="备注（可选）">
-          <button class="btn mint" type="submit">✓</button>
-        </form>
-      </div>
+    <div class="card glass">
+      <h3>应收款项 <span class="tag" id="recvTotal"></span><button class="tb" id="recvToggle" type="button">＋ 添加应收</button></h3>
+      <div id="recvList" class="list"></div>
+      <form id="recvForm" class="frm" autocomplete="off" style="display:none">
+        <input id="rAmt" type="number" required style="flex:0 0 120px;min-width:100px">
+        <input id="rNote" type="text" maxlength="60">
+        <input id="rDue" type="date" style="flex:0 0 150px">
+        <button class="btn mint" type="submit">✓ 添加应收</button>
+      </form>
     </div>
-  </div>
-  <div class="card glass">
-    <h3>应收款项 <span class="tag" id="recvTotal"></span><button class="tb" id="recvToggle" type="button">＋ 添加应收</button></h3>
-    <div id="recvList" class="list"></div>
-    <form id="recvForm" class="frm" autocomplete="off" style="display:none">
-      <input id="rAmt" type="number" required style="flex:0 0 120px;min-width:100px">
-      <input id="rNote" type="text" maxlength="60">
-      <input id="rDue" type="date" style="flex:0 0 150px">
-      <button class="btn mint" type="submit">✓ 添加应收</button>
-    </form>
+    <div class="card glass">
+      <h3>备用资金 <span class="tag" id="resvTotal"></span><button class="tb" id="resvToggle" type="button">＋</button></h3>
+      <div id="resvList" class="list"></div>
+      <form id="resvForm" class="frm" autocomplete="off" style="display:none">
+        <input id="resvAmt" type="number" required style="flex:0 0 120px;min-width:100px" placeholder="金额">
+        <input id="resvNote" type="text" maxlength="60" placeholder="备注（可选）">
+        <button class="btn mint" type="submit">✓</button>
+      </form>
+    </div>
   </div>
   <div class="card glass rev-card">
     <h3>自由革命 <button class="tb" id="revToggle" type="button" title="重新设置" style="display:none">⚙</button></h3>
