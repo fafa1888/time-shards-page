@@ -239,7 +239,31 @@ main section.active{display:block;animation:fadeIn .35s ease}
   border-radius:20px;padding:7px 14px;cursor:pointer;transition:.2s;font-family:inherit}
 .spark-manage:hover{border-color:rgba(224,122,95,.5);color:#e07a5f}
 .spark-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-@media(max-width:640px){.spark-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .spark-grid{grid-template-columns:1fr}
+  #page-free{position:relative}
+  .spark-date{display:none} /* 手机端隐藏日期卡片 */
+  .spark-head{padding-right:96px}
+  .spark-toolbtns{position:absolute;top:24px;right:0;gap:8px}
+  .spark-toolbtns .tblabel{display:none} /* 只留图标，去掉文字 */
+  .spark-toolbtns .spark-manage,.spark-toolbtns .archpill{
+    width:40px;height:40px;padding:0;border-radius:12px;font-size:17px;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .spark-toolbtns .archpill{position:relative}
+  .spark-toolbtns .archcnt{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;
+    line-height:17px;padding:0 4px;font-size:10px;border-radius:9px;box-shadow:0 2px 6px rgba(224,122,95,.4)}
+  /* 人生碎片：管理标签/记一片碎片 手机端只留图标 */
+  #fragTagMgr .tblabel,#fragAdd .tblabel{display:none}
+  #fragTagMgr,#fragAdd{width:40px;height:40px;padding:0;border-radius:12px;font-size:17px;
+    display:inline-flex;align-items:center;justify-content:center;margin-top:0;flex:none}
+  /* 手机端删除指定副标题/提示语 */
+  #page-free .spark-sub{display:none}
+  #page-frag .pt span{display:none}
+  #page-frag .syn-note{display:none}
+  /* 自由人生图标上移：底部与标题底部平行 */
+  .spark-toolbtns{top:12px}
+}
 .spark-grid .cat{display:contents}
 .scard{background:#fff;border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:18px 18px 15px;
   box-shadow:0 6px 20px rgba(161,161,177,.13);transition:.2s;min-width:0;display:flex;flex-direction:column}
@@ -683,8 +707,8 @@ main section.active{display:block;animation:fadeIn .35s ease}
   <div class="spark-toolbar">
     <div class="spark-filters" id="sparkFilters"></div>
     <div class="spark-toolbtns">
-      <button class="spark-manage" id="sparkManage" type="button" title="重命名 / 归档 / 删除分类">⚙ 管理分类</button>
-      <button class="archpill" id="archBtn" type="button">📦 归档<span class="archcnt" id="archCnt">0</span></button>
+      <button class="spark-manage" id="sparkManage" type="button" title="重命名 / 归档 / 删除分类"><span class="tbico">⚙</span><span class="tblabel"> 管理分类</span></button>
+      <button class="archpill" id="archBtn" type="button"><span class="tbico">📦</span><span class="tblabel"> 归档</span><span class="archcnt" id="archCnt">0</span></button>
     </div>
   </div>
   <div id="catList" class="spark-grid"></div>
@@ -694,8 +718,8 @@ main section.active{display:block;animation:fadeIn .35s ease}
 <section id="page-frag">
   <div class="pagehead">
     <h2 class="pt">人生碎片 <span>· 收藏一闪而过的念头</span></h2>
-    <button class="btn ghost" id="fragTagMgr" type="button" style="margin-top:2px">🏷 管理标签</button>
-    <button class="archpill" id="fragAdd" type="button">＋ 记一片碎片</button>
+    <button class="btn ghost" id="fragTagMgr" type="button" style="margin-top:2px">🏷<span class="tblabel"> 管理标签</span></button>
+    <button class="archpill" id="fragAdd" type="button">＋<span class="tblabel"> 记一片碎片</span></button>
   </div>
   <p class="syn-note" style="margin-top:-6px">把那些一闪而过的念头收进来，点开卡片看完整故事。</p>
   <div class="masonry" id="fragGrid"></div>
